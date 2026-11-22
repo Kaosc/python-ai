@@ -9,12 +9,12 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 PROJECT_DIR = Path(__file__).resolve().parent
 
 a = [1, 2, 3, 4]
-st.mean(a) # Aritmetik ortalama = 2.5
+st.mean(a)  # Aritmetik ortalama = 2.5
 
-sales = np.random.randint(10, 50, size=(4, 3)) # 10 ile 50 arasında 4 satır 3 sütunluk rastgele sayılar.
-dataFrame = pd.DataFrame(sales) # 4 satır 3 sütunluk bir veri çerçevesi
+sales = np.random.randint(10, 50, size=(4, 3))  # 10 ile 50 arasında 4 satır 3 sütunluk rastgele sayılar.
+dataFrame = pd.DataFrame(sales)  # 4 satır 3 sütunluk bir veri çerçevesi
 
-rdList = np.linspace(0, 10, 100) # 0 ile 10 arasında 100 tane sayı üretir ve bunları eşit aralıklarla dağıtır.
+rdList = np.linspace(0, 10, 100)  # 0 ile 10 arasında 100 tane sayı üretir ve bunları eşit aralıklarla dağıtır.
 
 # ================================================================================
 # Normalizations - IQR, Z-SCOR, LOG, L2
@@ -187,10 +187,10 @@ sonuc_disi = egim * tahmin_x + kesim
 
 veri = pd.read_csv(PROJECT_DIR / "week4" / "iris.csv")
 
-ozellikler = veri.iloc[:, :-1] # indexsi alır - iloc
-hedef_sinif = veri.iloc[:, -1] # indexsi alır - iloc
+ozellikler = veri.iloc[:, :-1]  # indexsi alır - iloc
+hedef_sinif = veri.iloc[:, -1]  # indexsi alır - iloc
 
-x = veri.loc[:, "species"] # etkieti alır - loc
+x = veri.loc[:, "species"]  # etkieti alır - loc
 
 
 def entropiHesap(veri_kumesi):
@@ -503,3 +503,10 @@ def karar(X, y, classifier, test_idx=None, resolution=0.02):
 # 5. SVM Modelini eğitme
 svm = SVC(kernel="linear", random_state=1)
 svm.fit(x_train_std, y_train)
+
+# IN EXAM
+
+# XOR ile 200 satır veri, saçılım grafiği
+# Linear regression ile egim ve intercept
+# dendogram, linkage
+# KNN,

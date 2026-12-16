@@ -13,9 +13,7 @@ y = veri.target
 
 isimler = veri.feature_names
 
-X_egitim, X_test, y_egitim, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=12
-)
+X_egitim, X_test, y_egitim, y_test = train_test_split(X, y, test_size=0.2, random_state=12)
 
 olcek = StandardScaler()
 X_egitim_olcek = olcek.fit_transform(X_egitim)
@@ -35,6 +33,7 @@ r_kare = r2_score(y_tahmin, y_test)
 print("R kare: ", r_kare)
 
 # 5 katmanli capraz dogrulama
-r5kare = cross_val_score(model, X, y, cv=5, scoring="r2")
 # 5 katmanli ile ilgili hatalar (5. katmanli oldugu icin basina neg prefixi gelir)
-r5_mse = cross_val_score(model, X, y, cv=5, scoring="neg_mean_squared_error")
+r5kare = cross_val_score(model, X, y, cv=5, scoring="r2")
+r5mse = cross_val_score(model, X, y, cv=5, scoring="neg_mean_squared_error")
+r5mae = cross_val_score(model, X, y, cv=5, scoring="neg_mean_absolute_error")

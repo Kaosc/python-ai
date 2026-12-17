@@ -1,11 +1,14 @@
+# Yapay Sinir Ağı (YSA) - Perceptron ile Iris sınıflandırma
 import numpy as np
 import pandas as pd
-from sklearn.datasets import load_iris
 import matplotlib.pyplot as plt
+from sklearn.datasets import load_iris
+
 
 class ysa:
 
     # Init
+    # eta: öğrenme oranı, n_iter: epoch sayısı, random_state: rastgelelik tohumu
     def __init__(self, eta=0.01, n_iter=50, random_state=1):
         self.eta = eta
         self.n_iter = n_iter
@@ -21,6 +24,7 @@ class ysa:
         # Hata değer (Başta sıfır olarak kabul edilir.)
         self.b_ = 0.0
 
+        # Her epoch'taki hatalı tahmin sayısı
         self.errors_ = []
 
         # "_" tüm veri dönmesi için.
@@ -28,6 +32,7 @@ class ysa:
             errors = 0
 
             for xi, target in zip(X, y):
+                # Perceptron kuralı: hata * öğrenme oranı
                 update = self.eta * (target - self.predict(xi))
                 self.w_ += update * xi
                 self.b_ += update
@@ -38,13 +43,16 @@ class ysa:
         return self
 
     # Parametre X olarak eşleştirildi
+    # Net giriş: X . w + b
     def net_input(self, X):
         return np.dot(X, self.w_) + self.b_
 
+    # Basamak fonksiyonu: net giriş >= 0 ise 1, değilse 0
     def predict(self, X):
         return np.where(self.net_input(X) >= 0.0, 1, 0)
 
 
+# Veri setini yükle
 iris = load_iris()
 
 df = pd.DataFrame(iris.data, columns=iris.feature_names)

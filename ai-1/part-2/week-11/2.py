@@ -1,29 +1,37 @@
+# Sınıflandırma başarı metrikleri
+from sklearn.metrics import (
+    confusion_matrix,
+    accuracy_score,
+    classification_report,
+    roc_auc_score,
+    log_loss,
+    average_precision_score,
+)
+
+# Gerçek değerler ve modelin tahminleri
 X_gercek = [1,1,0,1,0,0,1,0,0,0]
 y_tahmin = [1,0,1,1,1,0,1,1,0,0]
 
-from sklearn.metrics import confusion_matrix
-
+# Karmaşıklık matrisi
 sonuclar = confusion_matrix(X_gercek, y_tahmin)
 print(sonuclar)
 
-from sklearn.metrics import accuracy_score
-
+# Doğruluk oranı
 dogruluk = accuracy_score(X_gercek, y_tahmin)
 print("dogruluk= %.3f" %(dogruluk))
 
-from sklearn.metrics import classification_report
+# precision, recall, f1-score raporu
 rapor = classification_report(X_gercek, y_tahmin)
 print(rapor)
 
-from sklearn.metrics import roc_auc_score, roc_curve
-
+# ROC AUC skoru
 auc_deger = roc_auc_score(X_gercek, y_tahmin)
 print("auc skor değeri = ", auc_deger)
 
-from sklearn.metrics  import log_loss
+# Log kaybı (log loss) - düşük olması iyidir
 logkayıt = log_loss(X_gercek, y_tahmin)
 print("log kayıt değeri = ", logkayıt)
 
-from sklearn.metrics import average_precision_score
+# Ortalama kesinlik (average precision)
 kesinlik = average_precision_score(X_gercek, y_tahmin)
 print("kesinlik değeri = ", kesinlik)

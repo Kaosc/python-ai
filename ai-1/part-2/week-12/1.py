@@ -1,5 +1,7 @@
+# Kumeleme basari metrikleri: Rand index
 from sklearn import metrics
 
+# Gercek etiketler ve modelin tahminleri
 y_gercek = [0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0]
 y_tahmin = [1, 0, 0, 1, 1, 1, 0, 1, 0, 0, 1, 1]
 

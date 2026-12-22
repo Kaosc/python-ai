@@ -54,12 +54,10 @@ print("Ayarlanmış rand değeri: ", randAyar) # 0.9426354318084436
 # --- İç ölçüt: gerçek etiket gerekmez, veri + küme etiketleri yeter ---
 
 # Silhouette: nokta kendi kümesine yakın, diğerlerine uzak mı? -1 ile 1, yüksek iyi.
-# DİKKAT: burada y_gercek verilmiş, yani gerçek gruplamanın skoru ölçülüyor.
-# Modeli değerlendirmek için y_tahmin verilmeli.
 from sklearn.metrics import silhouette_score
 
-silhouette = silhouette_score(X_gercek, y_gercek)
-print("Silhouette değeri: ", silhouette) # 0.6338662884971418
+silhouette = silhouette_score(X_gercek, y_tahmin)
+print("Silhouette değeri: ", silhouette) # 0.6505186632729437
 
 # Davies-Bouldin (iç ölçüt): küme içi yayılımın kümeler arası uzaklığa oranı.
 # 0'a yakın, yani DÜŞÜK değer iyi.

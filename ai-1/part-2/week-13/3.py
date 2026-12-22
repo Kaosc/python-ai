@@ -19,8 +19,7 @@ for k in k_aralik:
     model.fit(X_gercek)
     deger.append(model.inertia_)
 
-# DİKKAT: figsize [en, boy] olmalı; tek sayı hata verir.
-plt.figure(figsize=8)
+plt.figure(figsize=[8, 5])
 plt.plot(k_aralik, deger, marker = "o", linestyle = "-", color = "blue")
 plt.xlabel("Küme Sayısı")
 plt.ylabel("Küme kare toplamı")
@@ -34,8 +33,8 @@ siluet_scorelari = []
 
 for k in k_aralik:
     model = KMeans(n_clusters=k, random_state=1, n_init="auto")
-    # DİKKAT: fit() veri ister -> model.fit(X_gercek) ya da model.fit_predict(X_gercek)
-    y_tahmin = model.fit().predict(X_gercek)
+    # fit_predict: modeli eğitir ve küme etiketlerini döndürür
+    y_tahmin = model.fit_predict(X_gercek)
     skor = silhouette_score(X_gercek, y_tahmin)
     siluet_scorelari.append(skor)
     print(f"Küme sayısı: {k}, Silhouette skoru: {skor}")
@@ -43,7 +42,7 @@ for k in k_aralik:
 plt.figure(figsize=[8, 5])
 plt.plot(k_aralik, siluet_scorelari, marker="o", linestyle="-", color="blue")
 plt.xlabel("Küme Sayısı")
-plt.ylabel("Silet skorları toplamı")
+plt.ylabel("Ortalama silhouette skoru")
 plt.xticks(k_aralik)
 plt.grid(True)
 plt.show()

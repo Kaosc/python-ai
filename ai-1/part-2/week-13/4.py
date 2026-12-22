@@ -8,8 +8,7 @@ from sklearn.preprocessing import StandardScaler
 # Burada iris verisi 4 özellikten 2 bileşene indirilmek isteniyor.
 
 load_iris = datasets.load_iris()
-# DİKKAT: columns=[...] çok seviyeli sütun oluşturur; köşeli parantez gereksiz.
-iris_df = pd.DataFrame(data=load_iris.data, columns=[load_iris.feature_names])
+iris_df = pd.DataFrame(data=load_iris.data, columns=load_iris.feature_names)
 iris_df.head()
 
 # 1) Standartlaştır (ortalama 0, std 1): büyük ölçekli özellik baskın çıkmasın
@@ -21,14 +20,13 @@ covarience_matrix_x = np.cov(standart_x.T)
 eigen_values, eigen_vectors = np.linalg.eig(covarience_matrix_x)
 
 # 4) Her bileşenin açıkladığı varyans yüzdesi
-# DİKKAT: sum(eigen_values) olmalı, özvektörler toplanmaz.
-toplam = sum(eigen_vectors)
+toplam = sum(eigen_values)
 
 varariance = [(i / toplam) * 100 for i in sorted(eigen_values, reverse=True)]
 
-# 5) Eşleştirme: (özdeğer, özvektör) çiftleri, büyükten küçüğe sıralanmalı
-# DİKKAT: doğrusu (np.abs(eigen_values[i]), eigen_vectors[:, i]) - parantez hatalı.
-eigenpairs = [np.abs(eigen_values[i], eigen_vectors[:, i]) for i in range(len(eigen_values))]
+# 5) Eşleştirme: (özdeğer, özvektör) çiftleri, büyükten küçüğe sıralanır
+eigenpairs = [(np.abs(eigen_values[i]), eigen_vectors[:, i]) for i in range(len(eigen_values))]
+eigenpairs.sort(key=lambda cift: cift[0], reverse=True)
 
 # 6) İlk 2 özvektörden 4x2 izdüşüm matrisi
 matrisgenislik = np.hstack((eigenpairs[0][1].reshape(4, 1), eigenpairs[1][1].reshape(4, 1)))

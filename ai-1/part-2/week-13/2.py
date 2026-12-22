@@ -17,7 +17,6 @@ y1_tahmin = model1.labels_
 # Küme sayısı: farklı etiketleri say, gürültü (-1) varsa onu çıkar
 kumesayisi = len(set(y1_tahmin)) - (1 if -1 in y1_tahmin else 0)
 # Çizdir
-# DİKKAT: iki eksende de X_gercek[:, 0] var, noktalar köşegen çizgi olur.
-# Doğrusu: y için X_gercek[:, 1]; kümeleri renkli görmek için c=y1_tahmin.
-plt.scatter(X_gercek[:, 0], X_gercek[:, 0])
+# Renkler DBSCAN'in bulduğu kümeleri gösterir
+plt.scatter(X_gercek[:, 0], X_gercek[:, 1], c=y1_tahmin)
 plt.show()

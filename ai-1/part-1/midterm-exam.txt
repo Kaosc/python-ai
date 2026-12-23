@@ -1,6 +1,6 @@
 # IN EXAM
 
-1. XOR ile 200 satır veri, saçılım grafiği
-2. Linear regression ile egim ve intercept
+1. XOR ile 200 satır veri oluşturup, saçılım grafiği çizin.
+2. 2 adet tek boyutlu array verisi verip, Linear regression ile egim ve intercept bulup yazdırın.
 3. dendogram, linkage
 4. KNN,

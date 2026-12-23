@@ -1,0 +1,70 @@
+﻿YAPAY ZEKA FİNAL ÇALIŞMA PROGRAMI
+23 Aralık 2026 - 5 Ocak 2027
+Bitirdiğin günün kutusuna x koy: [x]
+
+HER GÜN (30-40 dk, 3-4 kodlu günlerde daha uzun)
+  1. Dünkü kodu kâğıda bakmadan yaz
+  2. Bugünkü kodu parça parça oku
+  3. Boşlukları doldur, satırları sırala (web app)
+  4. Kodun tamamını kâğıda yaz, satır satır karşılaştır
+
+--- PART 2 (vizeden sonra) ---
+
+[ ] 1. gün | 23 Ara Çar | Ortak iskelet + RandomForest
+      - RandomForest + karmaşıklık matrisi: part-2/week-10/2.py
+
+[ ] 2. gün | 24 Ara Per | Polinom + LinearSVC pipeline
+      - Polinom özellikler + LinearSVC: part-2/week-10/1.py
+
+[ ] 3. gün | 25 Ara Cum | Sınıflandırma metrikleri + Rand index
+      - Sınıflandırma metrikleri: part-2/week-11/2.py
+      - Rand index: part-2/week-12/1.py
+
+[ ] 4. gün | 26 Ara Cmt | Lojistik regresyon, ROC ve AUC
+      - Lojistik regresyon, ROC ve AUC: part-2/week-11/1.py
+
+[ ] 5. gün | 27 Ara Paz | MLPClassifier + çapraz doğrulama, kalp verisi
+      - MLPClassifier + çapraz doğrulama: part-2/week-12/3.py
+      - MLP ile kalp hastalığı + ROC: part-2/week-12/2.py
+
+[ ] 6. gün | 28 Ara Pzt | MLPRegressor, ev fiyatı (derste 'çıkabilir' denmiş)
+      - MLPRegressor ile ev fiyatı: part-2/week-12/4.py
+
+[ ] 7. gün | 29 Ara Sal | K-Means + kümeleme metrikleri (DERS GÜNÜ)
+      - K-Means: part-2/week-13/1.py
+      - Kümeleme metrikleri: part-2/week-13/1.py
+
+[ ] 8. gün | 30 Ara Çar | Salı günkü yeni dersin kodu
+      - part-2/week-14 (ders notu gelince pratiği eklenecek)
+
+[ ] 9. gün | 31 Ara Per | DBSCAN + Elbow / Silhouette
+      - DBSCAN: part-2/week-13/2.py
+      - Elbow ve Silhouette ile k bulma: part-2/week-13/3.py
+
+[ ] 10. gün | 1 Oca Cum | PCA
+      - PCA: part-2/week-13/4.py
+
+[ ] 11. gün | 2 Oca Cmt | Perceptron sınıfı
+      - Perceptron (YSA) sınıfı: part-2/week-9/1.py
+
+--- PART 1 TEKRARI (vizeden önce) ---
+
+[ ] 12. gün | 3 Oca Paz | XOR, lineer / polinom / formülle regresyon
+      - XOR verisi ve saçılım grafiği: part-1/week8/1.py  ** vizede çıktı
+      - Lineer regresyon (linregress): part-1/week7/2.py  ** vizede çıktı
+      - Polinomsal regresyon: part-1/week7/3.py
+      - Formülle doğrusal regresyon: part-1/week5/1.py
+
+[ ] 13. gün | 4 Oca Pzt | Dendrogram, KNN, SVM
+      - Dendrogram ve linkage: part-1/week7/1.py  ** vizede çıktı
+      - KNN sınıflandırma: part-1/week7/4.py  ** vizede çıktı
+      - SVM + ölçekleme: part-1/week8/2.py
+
+[ ] 14. gün | 5 Oca Sal | Normalizasyon, hata metrikleri, ID3 / C4.5
+      - Normalizasyon: part-1/week2/2.py
+      - Hata metrikleri: part-1/week2/3.py
+      - Entropi, ID3 ve C4.5: part-1/week4/main.py
+
+SONRA
+[ ] Sınav tarihi belli olunca: genel tekrar + soru çözme
+[ ] part-1/week3'teki kısa scipy örnekleri (t-testi, integral, find_peaks, interp1d)

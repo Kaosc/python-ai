@@ -503,10 +503,3 @@ def karar(X, y, classifier, test_idx=None, resolution=0.02):
 # 5. SVM Modelini eğitme
 svm = SVC(kernel="linear", random_state=1)
 svm.fit(x_train_std, y_train)
-
-# IN EXAM
-
-# XOR ile 200 satır veri, saçılım grafiği
-# Linear regression ile egim ve intercept
-# dendogram, linkage
-# KNN,
